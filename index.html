@@ -113,8 +113,8 @@
       map.addLayer({ id:"water-fill", type:"fill", source:"water",
         paint:{ "fill-color":"rgba(96,140,150,0.55)", "fill-outline-color":"rgba(70,110,120,0.5)" } }, fs);
       // single canopy source, full z17 everywhere (WebP) — one layer, no shadow doubling
-      map.addSource("ign",{ type:"raster", tiles:[c.tiles], tileSize:256, minzoom:10, maxzoom:17, bounds:c.bounds });
-      map.addLayer({ id:"canopy", type:"raster", source:"ign", minzoom:10,
+      map.addSource("ign",{ type:"raster", tiles:[c.tiles], tileSize:256, minzoom:8, maxzoom:17, bounds:c.bounds });
+      map.addLayer({ id:"canopy", type:"raster", source:"ign", minzoom:8,
         paint:{ "raster-opacity":1, "raster-fade-duration":400, "raster-resampling":"linear" } }, fs);
       parks = await fetch(c.parks).then(r=>r.ok?r.json():{features:[]}).catch(()=>({features:[]}));
       map.setMaxBounds([[c.bounds[0]-0.2,c.bounds[1]-0.15],[c.bounds[2]+0.2,c.bounds[3]+0.15]]);
