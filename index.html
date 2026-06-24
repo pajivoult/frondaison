@@ -97,6 +97,7 @@
     const map = new maplibregl.Map({ container:"map", style:"https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
       center:[2.3478,48.8566], zoom:11.4, attributionControl:false });
     map.addControl(new maplibregl.NavigationControl({ showCompass:false }), "top-right");
+    map.touchZoomRotate.disableRotation();   // pinch zooms only, never rotates (like Google Maps)
 
     function labelLayerId() {
       const ls = map.getStyle().layers; let lastB = -1;
